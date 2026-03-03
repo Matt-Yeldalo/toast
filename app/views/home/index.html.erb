@@ -1,0 +1,6 @@
+<div data-controller="home" class="home-container">
+  <div class="button-container">
+    <%= button_tag "Toast Test", class: "btn success", data: { action: "home#showToast", toast_type: "success" } %>
+    <%= button_tag "Toast Test", class: "btn danger", data: { action: "home#showToast", toast_type: "danger" } %>
+  </div>
+</div>

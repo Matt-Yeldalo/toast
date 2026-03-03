@@ -3,3 +3,141 @@
 @use "font-awesome" with (
   $fa-font-path: "font-awesome"
 );
+
+:root {
+  --color-primary: #ff6f61;
+  --color-primary-dark: #e55b50;
+  --color-secondary: #6c757d;
+  --color-success: #28a745;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  --color-info: #17a2b8;
+  --color-light: #f8f9fa;
+  --color-dark: #343a40;
+  --bg-primary: #e9ecef;
+}
+
+$toast-color-map: (
+  "success": var(--color-success),
+  "danger": var(--color-danger),
+  "warning": var(--color-warning),
+  "info": var(--color-info),
+);
+
+body {
+  font-family: "Open Sans", sans-serif;
+  background-color: var(--bg-primary);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.btn-container {
+  display: flex;
+  gap: 20px;
+}
+
+button {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 26px;
+
+  @each $type, $color in $toast-color-map {
+    &.#{$type} {
+      background-color: $color;
+    }
+  }
+
+  &:hover {
+    background-color: var(--color-primary-dark);
+  }
+}
+
+.toast-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  z-index: 9999;
+
+  .toast {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: absolute;
+    right: 1rem;
+    border-left: 5px solid transparent;
+
+    --toast-index: 0;
+    --toast-offset: calc(var(--toast-index) * 80px);
+
+    z-index: calc(9999 + var(--toast-index));
+    top: calc(20px + var(--toast-offset));
+
+    animation: slideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    @each $type, $color in $toast-color-map {
+      &.toast-#{$type} {
+        border-color: $color;
+        color: $color;
+      }
+    }
+
+    &.fade-out {
+      animation: slideOut 0.4s ease-in-out forwards;
+    }
+
+    i {
+      padding: 0.5rem;
+    }
+
+    .toast-close-button {
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      justify-self: flex-end;
+      padding: 0.5rem;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
