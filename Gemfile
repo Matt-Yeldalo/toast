@@ -60,7 +60,7 @@ gem "font-awesome-sass", "~> 6.7"
 
 gem "rubocop", "~> 1.85", :groups => [:development, :test]
 
-gem "ruby-lsp", "~> 0.26.7", :group => :development
+gem "ruby-lsp", "~> 0.26.9", :group => :development
 
 gem "rubocop-rails", "~> 2.34", :groups => [:development, :test]
 
