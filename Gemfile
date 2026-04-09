@@ -58,7 +58,7 @@ gem "view_component", "~> 4.5"
 
 gem "font-awesome-sass", "~> 6.7"
 
-gem "rubocop", "~> 1.85", :groups => [:development, :test]
+gem "rubocop", "~> 1.86", :groups => [:development, :test]
 
 gem "ruby-lsp", "~> 0.26.7", :group => :development
 
