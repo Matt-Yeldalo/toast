@@ -54,7 +54,7 @@ group :development do
 end
 
 
-gem "view_component", "~> 4.5"
+gem "view_component", "~> 4.7"
 
 gem "font-awesome-sass", "~> 6.7"
 
